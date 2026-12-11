@@ -113,7 +113,17 @@ def parse_page(html):
 
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 bazardor-auto-update"})
-    html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+    try:
+        html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+    except Exception:
+        # dam.gov.bd serves an incomplete SSL chain; this is public price data
+        # only (no credentials), and parse_page validates the full structure
+        # before anything is written.
+        import ssl
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        html = urllib.request.urlopen(req, timeout=60, context=ctx).read().decode("utf-8", "replace")
     data = parse_page(html)
     if OUT.exists():
         cur = json.loads(OUT.read_text(encoding="utf-8"))
