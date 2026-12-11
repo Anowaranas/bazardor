@@ -1,0 +1,37 @@
+name: Update bazar prices (DAM)
+
+# Fully automatic: runs on GitHub's servers, commits prices.json itself.
+# No approval cards, no manual work. If DAM is unreachable or the format
+# changes, the run fails and prices.json stays untouched.
+on:
+  schedule:
+    # Hourly 07:00-21:00 Asia/Dhaka (UTC+6) -> 01:00-15:00 UTC, weekdays+weekend
+    - cron: "5 1-15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch DAM prices and rebuild prices.json
+        run: python3 scripts/update_prices.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- prices.json; then
+            echo "No new DAM list yet."
+          else
+            git config user.name "bazar-dor-bot"
+            git config user.email "actions@github.com"
+            git add prices.json
+            git commit -m "DAM prices $(python3 -c "import json;print(json.load(open('prices.json'))['date'])")"
+            git push
+          fi
