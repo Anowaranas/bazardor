@@ -6,7 +6,7 @@ name: Update bazar prices (DAM)
 on:
   schedule:
     # Hourly 07:00-21:00 Asia/Dhaka (UTC+6) -> 01:00-15:00 UTC, weekdays+weekend
-    - cron: "5 1-15 * * *"
+    - cron: "23 1-15 * * *"
   workflow_dispatch: {}
 
 permissions:
