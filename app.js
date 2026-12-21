@@ -56,6 +56,7 @@
       mode_wholesale_short: 'পাইকারি দরে',
       no_data: 'তথ্য নেই',
       search_ph: '🔍 পণ্য খুঁজুন — যেমন: চাল, পেঁয়াজ, alu, egg…',
+      header_search_ph: 'পণ্যের নাম লিখুন — আলু, পেঁয়াজ, ডিম…',
       sort_default: 'ক্রম: ডিফল্ট',
       sort_price_asc: 'দাম: কম → বেশি',
       sort_price_desc: 'দাম: বেশি → কম',
@@ -186,6 +187,7 @@
       mode_wholesale_short: 'at wholesale prices',
       no_data: 'No data',
       search_ph: '🔍 Search items — e.g. rice, onion, alu, egg…',
+      header_search_ph: 'Type a product name — potato, onion, egg…',
       sort_default: 'Sort: Default',
       sort_price_asc: 'Price: Low → High',
       sort_price_desc: 'Price: High → Low',
@@ -1056,17 +1058,44 @@
     document.getElementById('tabWholesale').addEventListener('click', function () { setMode('wholesale'); });
     var searchInput = document.getElementById('priceSearch');
     var searchClear = document.getElementById('searchClearBtn');
-    searchInput.addEventListener('input', function (e) {
-      state.query = e.target.value;
-      if (searchClear) searchClear.hidden = !e.target.value;
+    var headerSearch = document.getElementById('headerSearch');
+    var headerSearchClear = document.getElementById('headerSearchClearBtn');
+    var headerSearchForm = document.getElementById('headerSearchForm');
+    function syncSearch(value, source) {
+      state.query = value;
+      if (searchInput && source !== searchInput) searchInput.value = value;
+      if (headerSearch && source !== headerSearch) headerSearch.value = value;
+      if (searchClear) searchClear.hidden = !value;
+      if (headerSearchClear) headerSearchClear.hidden = !value;
       render();
-    });
+    }
+    function scrollToPrices() {
+      var el = document.getElementById('prices');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    searchInput.addEventListener('input', function (e) { syncSearch(e.target.value, e.target); });
     if (searchClear) searchClear.addEventListener('click', function () {
-      searchInput.value = '';
-      state.query = '';
-      searchClear.hidden = true;
+      syncSearch('', searchInput);
       searchInput.focus();
-      render();
+    });
+    if (headerSearch) {
+      var scrolledForQuery = false;
+      headerSearch.addEventListener('input', function (e) {
+        syncSearch(e.target.value, e.target);
+        if (e.target.value && !scrolledForQuery) { scrolledForQuery = true; scrollToPrices(); }
+        if (!e.target.value) scrolledForQuery = false;
+      });
+      headerSearch.addEventListener('focus', function () {
+        if (headerSearch.value) scrollToPrices();
+      });
+    }
+    if (headerSearchClear) headerSearchClear.addEventListener('click', function () {
+      syncSearch('', headerSearch);
+      if (headerSearch) headerSearch.focus();
+    });
+    if (headerSearchForm) headerSearchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      scrollToPrices();
     });
 
     var shareBtn = document.getElementById('shareBtn');

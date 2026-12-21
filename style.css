@@ -657,3 +657,24 @@ footer {
 footer a { color: #fff; text-decoration: underline; }
 .footer-source { font-weight: 700; }
 .footer-disclaimer { font-size: 12.5px; opacity: .85; }
+
+/* Header search bar */
+.header-search { position: relative; display: flex; align-items: center; }
+.header-search-icon { position: absolute; left: 14px; font-size: 17px; pointer-events: none; }
+.header-search-input {
+  width: 100%; min-height: 50px; padding: 13px 48px 13px 44px;
+  border-radius: 8px; border: 2px solid rgba(255,255,255,.85);
+  background: #fff; color: #14213B; font-family: inherit;
+  font-size: 16px; font-weight: 600; outline: none;
+  box-shadow: 0 2px 8px rgba(0,40,28,.25);
+}
+.header-search-input::placeholder { color: #5B6B7F; font-weight: 500; }
+.header-search-input:focus { border-color: var(--gov-red); box-shadow: 0 0 0 3px rgba(210,16,52,.35); }
+.header-search-clear {
+  position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+  background: #E8EEF3; color: #40536B; font-size: 15px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.header-search-clear[hidden] { display: none; }
+section { scroll-margin-top: 224px; }

@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'bazardor-static-v8';
-const DATA_CACHE = 'bazardor-data-v8';
+const STATIC_CACHE = 'bazardor-static-v9';
+const DATA_CACHE = 'bazardor-data-v9';
 const ACTIVE_CACHES = [STATIC_CACHE, DATA_CACHE];
 
 const SHELL_ASSETS = [
