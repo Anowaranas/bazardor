@@ -14,7 +14,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="বাজার দর — আজকের খুচরা ও পাইকারি বাজারদর অ্যাপ" />
+  <meta property="og:image:alt" content="বাজার দর — আজকের খুচরা ও পাইকারি বাজারদর" />
   <meta property="og:locale" content="bn_BD" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="বাজার দর — আজকের খুচরা ও পাইকারি বাজারদর" />
@@ -29,7 +29,7 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"বাজার দর","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"url":"https://anowaranas.is-a.dev/bazardor/","author":{"@type":"Person","name":"Anuwar Hossen"}}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"দরগুলো কোথা থেকে আসে?","acceptedAnswer":{"@type":"Answer","text":"কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর সরকারি দৈনিক বাজারদর তালিকা থেকে — কোনো অনুমান বা নিজস্ব দর নয়।"}},{"@type":"Question","name":"বাজারদর কখন আপডেট হয়?","acceptedAnswer":{"@type":"Answer","text":"প্রতিদিন — সরকারি দৈনিক তালিকা প্রকাশের পর অ্যাপে নতুন দর হালনাগাদ হয়।"}},{"@type":"Question","name":"খুচরা ও পাইকারি দরের পার্থক্য কী?","acceptedAnswer":{"@type":"Answer","text":"খুচরা দর হলো ভোক্তা পর্যায়ে দোকান থেকে কেনার দর; পাইকারি দর হলো বড় পরিমাণে ব্যবসায়ীদের কেনাবেচার দর, যা সাধারণত খুচরার চেয়ে কম হয়।"}},{"@type":"Question","name":"দোকানের দামের সঙ্গে দর মিল না-ও থাকতে পারে কেন?","acceptedAnswer":{"@type":"Answer","text":"সরকারি তালিকাটি ঢাকা মহানগরীর দৈনিক গড় দর। এলাকা, দোকান ও পণ্যের মানভেদে স্থানীয় দোকানের দামে সামান্য পার্থক্য থাকতে পারে।"}},{"@type":"Question","name":"অ্যাপটি কি সত্যিই ফ্রি?","acceptedAnswer":{"@type":"Answer","text":"হ্যাঁ, সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — অ্যাপ খুললেই আজকের বাজারদর।"}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"দরগুলো কোথা থেকে আসে?","acceptedAnswer":{"@type":"Answer","text":"কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর সরকারি দৈনিক বাজারদর তালিকা থেকে — কোনো অনুমান বা নিজস্ব দর নয়।"}},{"@type":"Question","name":"বাজারদর কখন আপডেট হয়?","acceptedAnswer":{"@type":"Answer","text":"প্রতিদিন — সরকারি দৈনিক তালিকা প্রকাশের পর ওয়েবসাইটে নতুন দর হালনাগাদ হয়।"}},{"@type":"Question","name":"খুচরা ও পাইকারি দরের পার্থক্য কী?","acceptedAnswer":{"@type":"Answer","text":"খুচরা দর হলো ভোক্তা পর্যায়ে দোকান থেকে কেনার দর; পাইকারি দর হলো বড় পরিমাণে ব্যবসায়ীদের কেনাবেচার দর, যা সাধারণত খুচরার চেয়ে কম হয়।"}},{"@type":"Question","name":"দোকানের দামের সঙ্গে দর মিল না-ও থাকতে পারে কেন?","acceptedAnswer":{"@type":"Answer","text":"সরকারি তালিকাটি ঢাকা মহানগরীর দৈনিক গড় দর। এলাকা, দোকান ও পণ্যের মানভেদে স্থানীয় দোকানের দামে সামান্য পার্থক্য থাকতে পারে।"}},{"@type":"Question","name":"ওয়েবসাইটটি কি সত্যিই ফ্রি?","acceptedAnswer":{"@type":"Answer","text":"হ্যাঁ, সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — ওয়েবসাইট খুললেই আজকের বাজারদর।"}}]}
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-75L9Z9691P"></script>
   <script>
@@ -128,7 +128,9 @@
         <div class="prices-meta">
           <span class="prices-date" id="pricesDate" data-i18n="prices_loading">বাজারদর লোড হচ্ছে…</span>
           <span class="prices-src" data-i18n="prices_src">উৎস: কৃষি বিপণন অধিদপ্তর (DAM) • ঢাকা মহানগরী</span>
+          <button type="button" class="share-btn" id="shareBtn" data-i18n="share_btn">🔗 শেয়ার করুন</button>
         </div>
+        <p class="freshness" id="freshness" role="status"></p>
 
         <div class="summary-strip" id="summaryStrip" hidden></div>
 
@@ -138,7 +140,10 @@
         </div>
 
         <div class="controls-row">
-          <input class="search-box" id="priceSearch" type="search" placeholder="🔍 পণ্য খুঁজুন — যেমন: চাল, পেঁয়াজ, alu, egg…" aria-label="পণ্য খুঁজুন" data-i18n-placeholder="search_ph" />
+          <span class="search-wrap">
+            <input class="search-box" id="priceSearch" type="search" placeholder="🔍 পণ্য খুঁজুন — যেমন: চাল, পেঁয়াজ, alu, egg…" aria-label="পণ্য খুঁজুন" data-i18n-placeholder="search_ph" />
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="খোঁজ মুছুন" hidden>✕</button>
+          </span>
           <select class="sort-select" id="sortSelect" aria-label="তালিকা সাজান">
             <option value="default" data-i18n="sort_default">ক্রম: ডিফল্ট</option>
             <option value="price_asc" data-i18n="sort_price_asc">দাম: কম → বেশি</option>
@@ -158,6 +163,7 @@
 
         <div class="cat-row" id="catRow"></div>
 
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
         <div class="list-hint" data-i18n="list_hint">যেকোনো পণ্যে ক্লিক করে গত কয়েকদিনের দামের গ্রাফ ও খুচরা-পাইকারি পার্থক্য দেখুন।</div>
 
         <div id="priceList" role="tabpanel" aria-labelledby="tabRetail" aria-label="বাজারদরের তালিকা">
@@ -176,7 +182,7 @@
     </section>
 
     <section id="features">
-      <h2 class="sec-title"><span class="bar" aria-hidden="true"></span><span data-i18n="features_heading">অ্যাপের মূল সুবিধাসমূহ</span></h2>
+      <h2 class="sec-title"><span class="bar" aria-hidden="true"></span><span data-i18n="features_heading">ওয়েবসাইটের মূল সুবিধাসমূহ</span></h2>
       <div class="grid">
         <div class="box b0 reveal">
           <div class="box-head"><div class="ic" aria-hidden="true">🔄</div><h3 data-i18n="feat1_t">প্রতিদিনের আপডেট</h3></div>
@@ -205,27 +211,17 @@
       </div>
     </section>
 
-    <section id="screenshots">
-      <h2 class="sec-center" data-i18n="shots_heading">অ্যাপের স্ক্রিনশট</h2>
-      <p class="sec-sub-center" data-i18n="shots_sub">আসল অ্যাপের পর্দা — যেমনটা ফোনে দেখবেন</p>
-      <div class="shots-strip">
-        <img src="images/shot-1.jpg" alt="বাজার দর অ্যাপে আজকের বাজারদরের তালিকা স্ক্রিন" loading="lazy" decoding="async" width="540" height="960" />
-        <img src="images/shot-2.jpg" alt="বাজার দর অ্যাপে খুচরা ও পাইকারি দরের পাশাপাশি তালিকা স্ক্রিন" loading="lazy" decoding="async" width="540" height="960" />
-        <img src="images/shot-3.jpg" alt="বাজার দর অ্যাপে দামের ওঠানামার তালিকা স্ক্রিন" loading="lazy" decoding="async" width="540" height="960" />
-        <img src="images/shot-4.jpg" alt="বাজার দর অ্যাপে বাজারের সব পণ্যের ক্যাটাগরি স্ক্রিন" loading="lazy" decoding="async" width="540" height="960" />
-      </div>
-    </section>
 
     <section id="privacy">
       <h2 class="sec-title"><span class="bar" aria-hidden="true"></span><span data-i18n="privacy_heading">গোপনীয়তা নীতি (Privacy Policy)</span></h2>
       <div class="policy reveal">
-        <p data-i18n-html="privacy_meta"><strong>অ্যাপের নাম:</strong> বাজার দর (Bazar Dor) • <strong>প্যাকেজ:</strong> <code>com.anowaranas.bazardor</code> • <strong>সাল:</strong> ২০২৬</p>
+        <p data-i18n-html="privacy_meta"><strong>ওয়েবসাইট:</strong> বাজার দর (Bazar Dor) • <strong>সাল:</strong> ২০২৬</p>
         <h3 data-i18n="priv1_t">১. সংগৃহীত তথ্য</h3>
-        <p data-i18n-html="priv1_d">এই অ্যাপ ব্যবহারকারীর <strong>কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না</strong>। অ্যাপে কোনো অ্যাকাউন্ট তৈরি করতে হয় না; নাম, ফোন নম্বর, ইমেইল, অবস্থান বা অন্য কোনো ব্যক্তিগত তথ্য চাওয়া হয় না এবং সংরক্ষণও করা হয় না। পিন করা পণ্য, বাজারের ফর্দ ও থিম/ভাষার পছন্দ শুধু আপনার ডিভাইসের <code>localStorage</code>-এ থাকে।</p>
+        <p data-i18n-html="priv1_d">এই ওয়েবসাইট ব্যবহারকারীর <strong>কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না</strong>। এখানে কোনো অ্যাকাউন্ট তৈরি করতে হয় না; নাম, ফোন নম্বর, ইমেইল, অবস্থান বা অন্য কোনো ব্যক্তিগত তথ্য চাওয়া হয় না এবং সংরক্ষণও করা হয় না। পিন করা পণ্য, বাজারের ফর্দ ও থিম/ভাষার পছন্দ শুধু আপনার ডিভাইসের <code>localStorage</code>-এ থাকে।</p>
         <h3 data-i18n="priv2_t">২. ইন্টারনেট ব্যবহার</h3>
-        <p data-i18n="priv2_d">অ্যাপটি শুধুমাত্র সর্বশেষ বাজারদরের তালিকা (একটি পাবলিক ডেটা ফাইল) ডাউনলোড করতে ইন্টারনেট ব্যবহার করে। এই প্রক্রিয়ায় ব্যবহারকারীর কোনো তথ্য সার্ভারে পাঠানো হয় না।</p>
+        <p data-i18n="priv2_d">ওয়েবসাইটটি শুধুমাত্র সর্বশেষ বাজারদরের তালিকা (একটি পাবলিক ডেটা ফাইল) আনতে ইন্টারনেট ব্যবহার করে। এই প্রক্রিয়ায় ব্যবহারকারীর কোনো তথ্য সার্ভারে পাঠানো হয় না।</p>
         <h3 data-i18n="priv3_t">৩. বিজ্ঞাপন ও ওয়েব অ্যানালিটিক্স</h3>
-        <p data-i18n-html="priv3_d">অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই। তবে এই <strong>ওয়েবসাইটটিতে</strong> ভিজিটর সংখ্যা বোঝার জন্য সাধারণ Google Analytics (<code>G-75L9Z9691P</code>) ব্যবহৃত হয় — এতে কোনো ব্যক্তিগত পরিচয় সংরক্ষণ করা হয় না।</p>
+        <p data-i18n-html="priv3_d">এই <strong>ওয়েবসাইটে</strong> কোনো বিজ্ঞাপন নেই। তবে ভিজিটর সংখ্যা বোঝার জন্য সাধারণ Google Analytics (<code>G-75L9Z9691P</code>) ব্যবহৃত হয় — এতে কোনো ব্যক্তিগত পরিচয় সংরক্ষণ করা হয় না।</p>
         <h3 data-i18n="priv4_t">৪. সম্পূর্ণ নীতি</h3>
         <p><span data-i18n="priv4_d">সম্পূর্ণ গোপনীয়তা নীতি পড়ুন:</span> <a href="https://anowaranas.is-a.dev/bazardor-privacy.html">anowaranas.is-a.dev/bazardor-privacy.html</a></p>
       </div>
@@ -235,10 +231,10 @@
       <h2 class="sec-center" data-i18n="faq_heading">সাধারণ জিজ্ঞাসা</h2>
       <div class="faq-list">
         <details><summary data-i18n="faq1_q">দরগুলো কোথা থেকে আসে?</summary><p data-i18n="faq1_a">কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর সরকারি দৈনিক বাজারদর তালিকা থেকে — কোনো অনুমান বা নিজস্ব দর নয়।</p></details>
-        <details><summary data-i18n="faq2_q">বাজারদর কখন আপডেট হয়?</summary><p data-i18n="faq2_a">প্রতিদিন — সরকারি দৈনিক তালিকা প্রকাশের পর অ্যাপে নতুন দর হালনাগাদ হয়।</p></details>
+        <details><summary data-i18n="faq2_q">বাজারদর কখন আপডেট হয়?</summary><p data-i18n="faq2_a">প্রতিদিন — সরকারি দৈনিক তালিকা প্রকাশের পর ওয়েবসাইটে নতুন দর হালনাগাদ হয়।</p></details>
         <details><summary data-i18n="faq3_q">খুচরা ও পাইকারি দরের পার্থক্য কী?</summary><p data-i18n="faq3_a">খুচরা দর হলো ভোক্তা পর্যায়ে দোকান থেকে কেনার দর; পাইকারি দর হলো বড় পরিমাণে ব্যবসায়ীদের কেনাবেচার দর, যা সাধারণত খুচরার চেয়ে কম হয়।</p></details>
         <details><summary data-i18n="faq4_q">দোকানের দামের সঙ্গে দর মিল না-ও থাকতে পারে কেন?</summary><p data-i18n="faq4_a">সরকারি তালিকাটি ঢাকা মহানগরীর দৈনিক গড় দর। এলাকা, দোকান ও পণ্যের মানভেদে স্থানীয় দোকানের দামে সামান্য পার্থক্য থাকতে পারে।</p></details>
-        <details><summary data-i18n="faq5_q">অ্যাপটি কি সত্যিই ফ্রি?</summary><p data-i18n="faq5_a">হ্যাঁ, সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — অ্যাপ খুললেই আজকের বাজারদর।</p></details>
+        <details><summary data-i18n="faq5_q">ওয়েবসাইটটি কি সত্যিই ফ্রি?</summary><p data-i18n="faq5_a">হ্যাঁ, সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — ওয়েবসাইট খুললেই আজকের বাজারদর।</p></details>
       </div>
     </section>
 
@@ -286,6 +282,8 @@
       </div>
     </div>
   </aside>
+
+  <button type="button" class="to-top" id="toTopBtn" aria-label="উপরে যান" hidden>↑</button>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

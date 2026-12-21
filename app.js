@@ -51,6 +51,13 @@
       prices_loading: 'বাজারদর লোড হচ্ছে…',
       prices_fetching: '⏳ আজকের দর আনা হচ্ছে…',
       prices_src: 'উৎস: কৃষি বিপণন অধিদপ্তর (DAM) • ঢাকা মহানগরী',
+      share_btn: '🔗 শেয়ার করুন',
+      share_title: 'বাজার দর — আজকের খুচরা ও পাইকারি বাজারদর',
+      share_copied: 'লিঙ্ক কপি করা হয়েছে!',
+      fresh_today: '✅ এটি আজকের সর্বশেষ তালিকা',
+      fresh_latest: 'ℹ️ এটি সর্বশেষ প্রকাশিত তালিকা',
+      fresh_updated: 'হালনাগাদ:',
+      result_count: 'টি পণ্য দেখানো হচ্ছে',
       prices_error: 'দুঃখিত, এই মুহূর্তে দর লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
       tab_retail: '🏪 খুচরা দর',
       tab_wholesale: '🚚 পাইকারি দর',
@@ -83,7 +90,7 @@
       history_high: 'সর্বোচ্চ গড়',
       history_loading: 'ইতিহাস লোড হচ্ছে…',
       history_none: 'তুলনামূলক ইতিহাস এখনো পর্যাপ্ত নেই।',
-      features_heading: 'অ্যাপের মূল সুবিধাসমূহ',
+      features_heading: 'ওয়েবসাইটের মূল সুবিধাসমূহ',
       feat1_t: 'প্রতিদিনের আপডেট',
       feat1_d: 'কৃষি বিপণন অধিদপ্তরের (DAM) দৈনিক বাজারদর তালিকা থেকে সরাসরি প্রতিদিনের হালনাগাদ দর।',
       feat2_t: 'খুচরা ও পাইকারি তুলনা',
@@ -96,29 +103,27 @@
       feat5_d: 'কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — খুললেই আজকের বাজারদর, সব ডেটা আপনার ব্রাউজারেই থাকে।',
       feat6_t: 'হালকা, দ্রুত ও অফলাইন',
       feat6_d: 'সার্ভিস ওয়ার্কারের মাধ্যমে কম ডেটায় দ্রুত লোড হয় এবং অফলাইনেও সর্বশেষ সংরক্ষিত দর দেখা যায়।',
-      shots_heading: 'অ্যাপের স্ক্রিনশট',
-      shots_sub: 'আসল অ্যাপের পর্দা — যেমনটা ফোনে দেখবেন',
       privacy_heading: 'গোপনীয়তা নীতি (Privacy Policy)',
-      privacy_meta: '<strong>অ্যাপের নাম:</strong> বাজার দর (Bazar Dor) • <strong>প্যাকেজ:</strong> <code>com.anowaranas.bazardor</code> • <strong>সাল:</strong> ২০২৬',
+      privacy_meta: '<strong>ওয়েবসাইট:</strong> বাজার দর (Bazar Dor) • <strong>সাল:</strong> ২০২৬',
       priv1_t: '১. সংগৃহীত তথ্য',
-      priv1_d: 'এই অ্যাপ ব্যবহারকারীর <strong>কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না</strong>। অ্যাপে কোনো অ্যাকাউন্ট তৈরি করতে হয় না; নাম, ফোন নম্বর, ইমেইল, অবস্থান বা অন্য কোনো ব্যক্তিগত তথ্য চাওয়া হয় না এবং সংরক্ষণও করা হয় না। পিন করা পণ্য, বাজারের ফর্দ ও থিম/ভাষার পছন্দ শুধু আপনার ডিভাইসের <code>localStorage</code>-এ থাকে।',
+      priv1_d: 'এই ওয়েবসাইট ব্যবহারকারীর <strong>কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না</strong>। এখানে কোনো অ্যাকাউন্ট তৈরি করতে হয় না; নাম, ফোন নম্বর, ইমেইল, অবস্থান বা অন্য কোনো ব্যক্তিগত তথ্য চাওয়া হয় না এবং সংরক্ষণও করা হয় না। পিন করা পণ্য, বাজারের ফর্দ ও থিম/ভাষার পছন্দ শুধু আপনার ডিভাইসের <code>localStorage</code>-এ থাকে।',
       priv2_t: '২. ইন্টারনেট ব্যবহার',
-      priv2_d: 'অ্যাপটি শুধুমাত্র সর্বশেষ বাজারদরের তালিকা (একটি পাবলিক ডেটা ফাইল) ডাউনলোড করতে ইন্টারনেট ব্যবহার করে। এই প্রক্রিয়ায় ব্যবহারকারীর কোনো তথ্য সার্ভারে পাঠানো হয় না।',
+      priv2_d: 'ওয়েবসাইটটি শুধুমাত্র সর্বশেষ বাজারদরের তালিকা (একটি পাবলিক ডেটা ফাইল) আনতে ইন্টারনেট ব্যবহার করে। এই প্রক্রিয়ায় ব্যবহারকারীর কোনো তথ্য সার্ভারে পাঠানো হয় না।',
       priv3_t: '৩. বিজ্ঞাপন ও ওয়েব অ্যানালিটিক্স',
-      priv3_d: 'অ্যান্ড্রয়েড অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই। তবে এই <strong>ওয়েবসাইটটিতে</strong> ভিজিটর সংখ্যা বোঝার জন্য সাধারণ Google Analytics (<code>G-75L9Z9691P</code>) ব্যবহৃত হয় — এতে কোনো ব্যক্তিগত পরিচয় সংরক্ষণ করা হয় না।',
+      priv3_d: 'এই <strong>ওয়েবসাইটে</strong> কোনো বিজ্ঞাপন নেই। তবে ভিজিটর সংখ্যা বোঝার জন্য সাধারণ Google Analytics (<code>G-75L9Z9691P</code>) ব্যবহৃত হয় — এতে কোনো ব্যক্তিগত পরিচয় সংরক্ষণ করা হয় না।',
       priv4_t: '৪. সম্পূর্ণ নীতি',
       priv4_d: 'সম্পূর্ণ গোপনীয়তা নীতি পড়ুন:',
       faq_heading: 'সাধারণ জিজ্ঞাসা',
       faq1_q: 'দরগুলো কোথা থেকে আসে?',
       faq1_a: 'কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর সরকারি দৈনিক বাজারদর তালিকা থেকে — কোনো অনুমান বা নিজস্ব দর নয়।',
       faq2_q: 'বাজারদর কখন আপডেট হয়?',
-      faq2_a: 'প্রতিদিন — সরকারি দৈনিক তালিকা প্রকাশের পর অ্যাপে নতুন দর হালনাগাদ হয়।',
+      faq2_a: 'প্রতিদিন — সরকারি দৈনিক তালিকা প্রকাশের পর ওয়েবসাইটে নতুন দর হালনাগাদ হয়।',
       faq3_q: 'খুচরা ও পাইকারি দরের পার্থক্য কী?',
       faq3_a: 'খুচরা দর হলো ভোক্তা পর্যায়ে দোকান থেকে কেনার দর; পাইকারি দর হলো বড় পরিমাণে ব্যবসায়ীদের কেনাবেচার দর, যা সাধারণত খুচরার চেয়ে কম হয়।',
       faq4_q: 'দোকানের দামের সঙ্গে দর মিল না-ও থাকতে পারে কেন?',
       faq4_a: 'সরকারি তালিকাটি ঢাকা মহানগরীর দৈনিক গড় দর। এলাকা, দোকান ও পণ্যের মানভেদে স্থানীয় দোকানের দামে সামান্য পার্থক্য থাকতে পারে।',
-      faq5_q: 'অ্যাপটি কি সত্যিই ফ্রি?',
-      faq5_a: 'হ্যাঁ, সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — অ্যাপ খুললেই আজকের বাজারদর।',
+      faq5_q: 'ওয়েবসাইটটি কি সত্যিই ফ্রি?',
+      faq5_a: 'হ্যাঁ, সম্পূর্ণ ফ্রি। কোনো অ্যাকাউন্ট বা সাইন-আপ লাগে না — ওয়েবসাইট খুললেই আজকের বাজারদর।',
       contact_title: 'সহযোগিতা বা পরামর্শের জন্য যোগাযোগ করুন',
       contact_email_label: 'ইমেইল:',
       contact_btn: 'ইমেইল পাঠান',
@@ -179,6 +184,13 @@
       prices_loading: 'Loading market prices…',
       prices_fetching: '⏳ Fetching latest prices…',
       prices_src: 'Source: Dept. of Agricultural Marketing (DAM) • Dhaka Metro',
+      share_btn: '🔗 Share',
+      share_title: 'Bazar Dor — Daily Retail & Wholesale Prices',
+      share_copied: 'Link copied!',
+      fresh_today: '✅ This is today\'s latest list',
+      fresh_latest: 'ℹ️ This is the latest published list',
+      fresh_updated: 'Updated:',
+      result_count: ' items shown',
       prices_error: 'Sorry, prices could not be loaded right now. Please check your connection and try again.',
       tab_retail: '🏪 Retail',
       tab_wholesale: '🚚 Wholesale',
@@ -224,16 +236,14 @@
       feat5_d: 'No account or sign-up needed — all your pins and lists stay locally in your browser.',
       feat6_t: 'Light, Fast & Offline',
       feat6_d: 'Service worker caching keeps static assets snappy and last saved prices available offline.',
-      shots_heading: 'App Screenshots',
-      shots_sub: 'Real app screens — exactly as on your phone',
       privacy_heading: 'Privacy Policy',
-      privacy_meta: '<strong>App Name:</strong> Bazar Dor • <strong>Package:</strong> <code>com.anowaranas.bazardor</code> • <strong>Year:</strong> 2026',
+      privacy_meta: '<strong>Website:</strong> Bazar Dor • <strong>Year:</strong> 2026',
       priv1_t: '1. Data Collected',
-      priv1_d: 'The app collects <strong>no personal data</strong>. No account is required; no name, phone, email, or location is requested. Pinned items, shopping list, and theme/language preferences stay solely in your device <code>localStorage</code>.',
+      priv1_d: 'This website collects <strong>no personal data</strong>. No account is required; no name, phone, email, or location is requested. Pinned items, shopping list, and theme/language preferences stay solely in your device <code>localStorage</code>.',
       priv2_t: '2. Internet Usage',
       priv2_d: 'Internet access is only used to download the latest public market price JSON files. No personal information is uploaded.',
       priv3_t: '3. Ads & Web Analytics',
-      priv3_d: 'The Android app has no ads or tracking. This <strong>website</strong> uses basic Google Analytics (<code>G-75L9Z9691P</code>) solely for aggregate visitor counts — no personal identity is stored.',
+      priv3_d: 'This <strong>website</strong> has no ads. It uses basic Google Analytics (<code>G-75L9Z9691P</code>) solely for aggregate visitor counts — no personal identity is stored.',
       priv4_t: '4. Full Policy',
       priv4_d: 'Read the full privacy policy:',
       faq_heading: 'Frequently Asked Questions',
@@ -245,7 +255,7 @@
       faq3_a: 'Retail is the consumer shop price; wholesale is the bulk trader price, which is usually lower than retail.',
       faq4_q: 'Why might shop prices differ from the listed prices?',
       faq4_a: 'The official list reflects daily averages for Dhaka Metropolitan. Local shop prices may vary slightly by area and quality.',
-      faq5_q: 'Is the app really free?',
+      faq5_q: 'Is the website really free?',
       faq5_a: 'Yes, completely free. No account or sign-up required.',
       contact_title: 'Contact us for help or suggestions',
       contact_email_label: 'Email:',
@@ -650,6 +660,17 @@
     el.textContent = state.lang === 'en'
       ? '📅 Prices for ' + state.data.date
       : '📅 ' + (state.data.dateBn || state.data.date) + '-এর বাজারদর';
+    var fresh = document.getElementById('freshness');
+    if (fresh) {
+      var todayDhaka = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+      var label = state.data.date === todayDhaka ? t('fresh_today') : t('fresh_latest');
+      var upd = '';
+      if (state.data.updatedAt) {
+        var d = new Date(state.data.updatedAt);
+        if (!isNaN(d)) upd = ' • ' + t('fresh_updated') + ' ' + d.toLocaleString(state.lang === 'en' ? 'en-GB' : 'bn-BD', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      }
+      fresh.textContent = label + upd;
+    }
     var note = document.getElementById('pricesNote');
     if (note) {
       note.textContent = state.lang === 'en'
@@ -823,6 +844,9 @@
       if (state.chgFilter === 'pinned' && !isPinned(key)) return false;
       return matchesSearch(it, q);
     });
+
+    var rc = document.getElementById('resultCount');
+    if (rc) rc.textContent = fmtNum(filtered.length) + (state.lang === 'en' ? t('result_count') : t('result_count'));
 
     if (state.sort === 'price_asc') {
       filtered.sort(function (a, b) { return ((a.min + a.max) / 2) - ((b.min + b.max) / 2); });
@@ -1022,10 +1046,43 @@
   function bindEvents() {
     document.getElementById('tabRetail').addEventListener('click', function () { setMode('retail'); });
     document.getElementById('tabWholesale').addEventListener('click', function () { setMode('wholesale'); });
-    document.getElementById('priceSearch').addEventListener('input', function (e) {
+    var searchInput = document.getElementById('priceSearch');
+    var searchClear = document.getElementById('searchClearBtn');
+    searchInput.addEventListener('input', function (e) {
       state.query = e.target.value;
+      if (searchClear) searchClear.hidden = !e.target.value;
       render();
     });
+    if (searchClear) searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      state.query = '';
+      searchClear.hidden = true;
+      searchInput.focus();
+      render();
+    });
+
+    var shareBtn = document.getElementById('shareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      var url = 'https://anowaranas.is-a.dev/bazardor/';
+      var payload = { title: t('share_title'), text: t('share_title'), url: url };
+      if (navigator.share) {
+        navigator.share(payload).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(function () { showToast(t('share_copied')); })
+          .catch(function () { showToast(t('toast_copy_fail')); });
+      }
+    });
+
+    var toTop = document.getElementById('toTopBtn');
+    if (toTop) {
+      window.addEventListener('scroll', function () {
+        toTop.hidden = window.scrollY < 700;
+      }, { passive: true });
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
     document.getElementById('sortSelect').addEventListener('change', function (e) {
       state.sort = e.target.value;
       render();
