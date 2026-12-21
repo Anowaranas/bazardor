@@ -1,0 +1,27 @@
+{
+  "name": "বাজার দর — আজকের খুচরা ও পাইকারি বাজারদর",
+  "short_name": "বাজার দর",
+  "description": "ঢাকার প্রতিদিনের খুচরা ও পাইকারি বাজারদর — কৃষি বিপণন অধিদপ্তরের (DAM) সরকারি তালিকা থেকে প্রতিদিন আপডেট।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1526",
+  "theme_color": "#0B6B4F",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
