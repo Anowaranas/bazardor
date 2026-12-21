@@ -677,4 +677,9 @@ footer a { color: #fff; text-decoration: underline; }
   display: inline-flex; align-items: center; justify-content: center;
 }
 .header-search-clear[hidden] { display: none; }
-section { scroll-margin-top: 224px; }
+section { scroll-margin-top: 292px; }
+
+/* Notice bar integrated into header */
+.topbar .notice-bar { border-bottom: none; }
+.topbar .notice-inner { padding: 8px 18px; }
+@media (max-width: 640px) { .topbar .notice-inner { padding: 8px 14px; } }
