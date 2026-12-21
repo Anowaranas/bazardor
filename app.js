@@ -8,6 +8,7 @@
     legacyLang: 'workspace/bazardor_lang',
     pins: 'bazardor_pins',
     list: 'bazardor_list',
+    mode: 'bazardor_mode',
   };
 
   var BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
@@ -34,7 +35,7 @@
       cta_sub: 'সরকারি তালিকা থেকে',
       cta_main: 'আজকের দর দেখুন',
       cta_privacy: 'প্রাইভেসি নীতি',
-      preview_title: 'আজকের বাজারদর প্রিভিউ',
+      preview_title: 'আজকের খুচরা বাজারদর প্রিভিউ',
       preview_loading: 'লোড হচ্ছে…',
       kpi_potato: 'আলু (প্রতি কেজি)',
       kpi_onion: 'পেঁয়াজ দেশী (প্রতি কেজি)',
@@ -61,6 +62,13 @@
       prices_error: 'দুঃখিত, এই মুহূর্তে দর লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
       tab_retail: '🏪 খুচরা দর',
       tab_wholesale: '🚚 পাইকারি দর',
+      tab_retail_sub: 'দোকান থেকে কেনার দর',
+      tab_wholesale_sub: 'বড় পরিমাণে কেনাবেচার দর',
+      mode_retail_note: '🏪 এখন খুচরা দরের তালিকা দেখছেন — ভোক্তা পর্যায়ে দোকান থেকে কেনার দর। পাইকারি দর দেখতে উপরের পাইকারি ট্যাব চাপুন।',
+      mode_wholesale_note: '🚚 এখন পাইকারি দরের তালিকা দেখছেন — বড় পরিমাণে ব্যবসায়ীদের কেনাবেচার দর। খুচরা দর দেখতে উপরের খুচরা ট্যাব চাপুন।',
+      mode_retail_short: 'খুচরা দরে',
+      mode_wholesale_short: 'পাইকারি দরে',
+      no_data: 'তথ্য নেই',
       search_ph: '🔍 পণ্য খুঁজুন — যেমন: চাল, পেঁয়াজ, alu, egg…',
       sort_default: 'ক্রম: ডিফল্ট',
       sort_price_asc: 'দাম: কম → বেশি',
@@ -167,7 +175,7 @@
       cta_sub: 'From official data',
       cta_main: "View Today's Prices",
       cta_privacy: 'Privacy Policy',
-      preview_title: "Today's Price Preview",
+      preview_title: "Today's Retail Price Preview",
       preview_loading: 'Loading…',
       kpi_potato: 'Potato (per kg)',
       kpi_onion: 'Local Onion (per kg)',
@@ -194,6 +202,13 @@
       prices_error: 'Sorry, prices could not be loaded right now. Please check your connection and try again.',
       tab_retail: '🏪 Retail',
       tab_wholesale: '🚚 Wholesale',
+      tab_retail_sub: 'Consumer shop prices',
+      tab_wholesale_sub: 'Bulk trader prices',
+      mode_retail_note: '🏪 You are viewing the retail price list — consumer shop prices. Tap the Wholesale tab above for wholesale rates.',
+      mode_wholesale_note: '🚚 You are viewing the wholesale price list — bulk trader rates. Tap the Retail tab above for retail prices.',
+      mode_retail_short: 'at retail prices',
+      mode_wholesale_short: 'at wholesale prices',
+      no_data: 'No data',
       search_ph: '🔍 Search items — e.g. rice, onion, alu, egg…',
       sort_default: 'Sort: Default',
       sort_price_asc: 'Price: Low → High',
@@ -415,7 +430,7 @@
     eggData: null,
     history: [], // [{ date, retail: { key: {min,max,avg} }, wholesale: { key: {min,max,avg} } }]
     historyLoaded: false,
-    mode: 'retail',
+    mode: initialMode(),
     cat: 'সব',
     chgFilter: 'all',
     sort: 'default',
@@ -424,6 +439,40 @@
     pins: readJson(STORAGE.pins, []),
     list: readJson(STORAGE.list, []), // [{ key, qty, done }]
   };
+
+  function initialMode() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('mode');
+      if (q === 'wholesale' || q === 'retail') return q;
+      var saved = localStorage.getItem(STORAGE.mode);
+      if (saved === 'wholesale' || saved === 'retail') return saved;
+    } catch {}
+    return 'retail';
+  }
+
+  function modeShort() {
+    return t(state.mode === 'retail' ? 'mode_retail_short' : 'mode_wholesale_short');
+  }
+
+  function updateModeUI() {
+    var m = state.mode;
+    var tr = document.getElementById('tabRetail');
+    var tw = document.getElementById('tabWholesale');
+    if (tr && tw) {
+      tr.classList.toggle('active', m === 'retail');
+      tw.classList.toggle('active', m === 'wholesale');
+      tr.setAttribute('aria-selected', m === 'retail' ? 'true' : 'false');
+      tw.setAttribute('aria-selected', m === 'wholesale' ? 'true' : 'false');
+    }
+    var list = document.getElementById('priceList');
+    if (list) list.setAttribute('aria-labelledby', m === 'retail' ? 'tabRetail' : 'tabWholesale');
+    var note = document.getElementById('modeNote');
+    if (note) note.textContent = t(m === 'retail' ? 'mode_retail_note' : 'mode_wholesale_note');
+    var title = document.getElementById('drawerTitle');
+    if (title) title.textContent = t('drawer_title') + ' — ' + modeShort();
+    var est = document.getElementById('drawerEstLabel');
+    if (est) est.textContent = t('drawer_est') + ' (' + modeShort() + ')';
+  }
 
   function readJson(key, fallback) {
     try {
@@ -578,6 +627,7 @@
     });
 
     document.getElementById('langToggle').textContent = state.lang === 'en' ? 'বাংলা' : 'EN';
+    updateModeUI();
     applyTheme(document.body.classList.contains('dark'));
     renderPreview();
     renderEggRates();
@@ -846,7 +896,7 @@
     });
 
     var rc = document.getElementById('resultCount');
-    if (rc) rc.textContent = fmtNum(filtered.length) + (state.lang === 'en' ? t('result_count') : t('result_count'));
+    if (rc) rc.textContent = (state.lang === 'en' ? t(state.mode === 'retail' ? 'other_retail' : 'other_wholesale') + ': ' : t(state.mode === 'retail' ? 'other_retail' : 'other_wholesale') + ' দরে ') + fmtNum(filtered.length) + t('result_count');
 
     if (state.sort === 'price_asc') {
       filtered.sort(function (a, b) { return ((a.min + a.max) / 2) - ((b.min + b.max) / 2); });
@@ -882,14 +932,9 @@
       var inList = isInList(key);
       var expanded = state.expandedKey === key;
       var opp = oppMap[key];
+      // খুচরা/পাইকারি সম্পূর্ণ আলাদা তালিকা: কার্ডে শুধু নির্বাচিত মোডের দরই দেখানো হয়।
+      // অন্য মোডের দর শুধু পণ্যে ক্লিক করলে বিস্তারিত তুলনায় আসে।
       var spreadTag = '';
-      if (opp) {
-        var curAvg = (it.min + it.max) / 2;
-        var oppAvg = (opp.min + opp.max) / 2;
-        var diff = Math.round(Math.abs(curAvg - oppAvg) * 10) / 10;
-        spreadTag = '<span class="spread-tag">' + escapeHtml(otherLabel) + ': ' + fmtPriceRange(opp.min, opp.max) +
-          (diff > 0 ? ' (Δ ৳' + fmtNum(diff) + ')' : '') + '</span>';
-      }
       var spark = buildSparklineSvg(getSeries(key, state.mode));
 
       html += '<div class="item-card' + (expanded ? ' expanded' : '') + '" data-key="' + escapeHtml(key) + '">';
@@ -930,7 +975,8 @@
 
   // ---- Shopping List Drawer ----
   function findRetailItem(key) {
-    var src = (state.data && (state.data.retail || state.data.wholesale)) || [];
+    // ফর্দের হিসাব নির্বাচিত মোডের (খুচরা/পাইকারি) দরেই হয়; ওই মোডে দর না থাকলে তথ্য নেই।
+    var src = (state.data && state.data[state.mode]) || [];
     for (var i = 0; i < src.length; i++) {
       if (itemKey(src[i].name) === key) return src[i];
     }
@@ -973,7 +1019,7 @@
         '<input type="checkbox" data-check="' + escapeHtml(entry.key) + '"' + (entry.done ? ' checked' : '') + ' aria-label="' + escapeHtml(name) + '" />' +
         '<div class="list-entry-info">' +
           '<div class="list-entry-name">' + escapeHtml(name) + '</div>' +
-          '<div class="list-entry-meta">' + escapeHtml(unit) + (it ? ' • ' + fmtPriceRange(mn, mx) : '') + '</div>' +
+          '<div class="list-entry-meta">' + escapeHtml(unit) + (it ? ' • ' + fmtPriceRange(mn, mx) : ' • — ' + escapeHtml(t('no_data'))) + '</div>' +
         '</div>' +
         '<div class="qty-ctrl">' +
           '<button type="button" class="qty-btn" data-qty="-1" data-item="' + escapeHtml(entry.key) + '" aria-label="কমান">−</button>' +
@@ -1031,16 +1077,19 @@
 
   // ---- Mode switching & event delegation ----
   function setMode(m) {
+    if (m !== 'retail' && m !== 'wholesale') return;
     state.mode = m;
     state.cat = 'সব';
-    var tr = document.getElementById('tabRetail');
-    var tw = document.getElementById('tabWholesale');
-    tr.classList.toggle('active', m === 'retail');
-    tw.classList.toggle('active', m === 'wholesale');
-    tr.setAttribute('aria-selected', m === 'retail' ? 'true' : 'false');
-    tw.setAttribute('aria-selected', m === 'wholesale' ? 'true' : 'false');
-    document.getElementById('priceList').setAttribute('aria-labelledby', m === 'retail' ? 'tabRetail' : 'tabWholesale');
+    state.expandedKey = null;
+    try {
+      localStorage.setItem(STORAGE.mode, m);
+      var url = new URL(window.location.href);
+      url.searchParams.set('mode', m);
+      window.history.replaceState(null, '', url);
+    } catch {}
+    updateModeUI();
     render();
+    renderDrawer();
   }
 
   function bindEvents() {
@@ -1063,7 +1112,7 @@
 
     var shareBtn = document.getElementById('shareBtn');
     if (shareBtn) shareBtn.addEventListener('click', function () {
-      var url = 'https://anowaranas.is-a.dev/bazardor/';
+      var url = 'https://anowaranas.is-a.dev/bazardor/?mode=' + state.mode;
       var payload = { title: t('share_title'), text: t('share_title'), url: url };
       if (navigator.share) {
         navigator.share(payload).catch(function () {});
@@ -1179,7 +1228,7 @@
 
     document.getElementById('copyListBtn').addEventListener('click', function () {
       if (!state.list.length) return;
-      var lines = [t('drawer_title') + ' (' + (state.data ? state.data.date : '') + ')'];
+      var lines = [t('drawer_title') + ' — ' + modeShort() + ' (' + (state.data ? state.data.date : '') + ')'];
       var minS = 0, maxS = 0;
       state.list.forEach(function (entry) {
         var it = findRetailItem(entry.key);
@@ -1189,7 +1238,7 @@
         if (!entry.done) { minS += mn; maxS += mx; }
         lines.push((entry.done ? '✓ ' : '• ') + nm + ' × ' + entry.qty + (it ? ' — ' + fmtPriceRange(mn, mx) : ''));
       });
-      lines.push(t('drawer_est') + ': ' + fmtPriceRange(Math.round(minS), Math.round(maxS)));
+      lines.push(t('drawer_est') + ' (' + modeShort() + '): ' + fmtPriceRange(Math.round(minS), Math.round(maxS)));
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lines.join('\n'))
           .then(function () { showToast(t('toast_copied')); })

@@ -328,16 +328,24 @@ body.dark .chip { color: #5ED3A6; }
 .sum-pill.up { background: var(--price-up-bg); color: var(--price-up); border-color: transparent; }
 .sum-pill.down { background: var(--price-down-bg); color: var(--price-down); border-color: transparent; }
 
+.mode-switch { margin-bottom: 14px; }
 .tab-row {
-  display: flex; gap: 4px; margin-bottom: 12px;
-  background: var(--seg-bg); border: 1px solid var(--border); border-radius: 16px; padding: 4px;
+  display: flex; gap: 6px;
+  background: var(--seg-bg); border: 1.5px solid var(--border); border-radius: 18px; padding: 5px;
 }
 .tab-btn {
-  flex: 1; padding: 11px; border-radius: 12px; border: none;
+  flex: 1; padding: 13px 10px; border-radius: 14px; border: none;
   background: transparent; color: var(--muted); font-family: inherit;
-  font-size: 15.5px; font-weight: 700; cursor: pointer; transition: all .2s ease;
+  font-size: 17px; font-weight: 800; cursor: pointer; transition: all .2s ease;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.25;
 }
+.tab-btn small { font-size: 12px; font-weight: 600; opacity: .85; }
 .tab-btn.active { background: var(--grad); color: #fff; box-shadow: var(--shadow-brand); }
+.tab-btn:focus-visible { outline: 3px solid var(--brand, #0B6B4F); outline-offset: 2px; }
+.mode-note {
+  margin: 10px 2px 0; font-size: 13.5px; font-weight: 600; color: var(--muted);
+  background: var(--inset); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px;
+}
 
 .controls-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 11px; }
 .search-box, .sort-select {

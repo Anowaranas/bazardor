@@ -90,7 +90,7 @@
 
       <div class="preview" role="region" aria-label="আজকের বাজারদর প্রিভিউ">
         <div class="preview-head">
-          <span data-i18n="preview_title">আজকের বাজারদর প্রিভিউ</span>
+          <span data-i18n="preview_title">আজকের খুচরা বাজারদর প্রিভিউ</span>
           <span id="previewDate" data-i18n="preview_loading">লোড হচ্ছে…</span>
         </div>
         <div class="kpi-grid" id="previewKpis">
@@ -134,9 +134,12 @@
 
         <div class="summary-strip" id="summaryStrip" hidden></div>
 
-        <div class="tab-row" role="tablist" aria-label="খুচরা বা পাইকারি">
-          <button class="tab-btn active" id="tabRetail" type="button" role="tab" aria-selected="true" aria-controls="priceList" data-i18n="tab_retail">🏪 খুচরা দর</button>
-          <button class="tab-btn" id="tabWholesale" type="button" role="tab" aria-selected="false" aria-controls="priceList" data-i18n="tab_wholesale">🚚 পাইকারি দর</button>
+        <div class="mode-switch">
+          <div class="tab-row" role="tablist" aria-label="খুচরা বা পাইকারি দর বেছে নিন">
+            <button class="tab-btn active" id="tabRetail" type="button" role="tab" aria-selected="true" aria-controls="priceList"><span data-i18n="tab_retail">🏪 খুচরা দর</span><small data-i18n="tab_retail_sub">দোকান থেকে কেনার দর</small></button>
+            <button class="tab-btn" id="tabWholesale" type="button" role="tab" aria-selected="false" aria-controls="priceList"><span data-i18n="tab_wholesale">🚚 পাইকারি দর</span><small data-i18n="tab_wholesale_sub">বড় পরিমাণে কেনাবেচার দর</small></button>
+          </div>
+          <p class="mode-note" id="modeNote" role="status"></p>
         </div>
 
         <div class="controls-row">
@@ -273,7 +276,7 @@
     <div class="drawer-body" id="listDrawerBody"></div>
     <div class="drawer-foot">
       <div class="drawer-total">
-        <span data-i18n="drawer_est">আনুমানিক মোট খরচ</span>
+        <span id="drawerEstLabel" data-i18n="drawer_est">আনুমানিক মোট খরচ</span>
         <strong id="drawerTotalVal">৳ ০</strong>
       </div>
       <div class="drawer-actions">
