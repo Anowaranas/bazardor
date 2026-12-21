@@ -29,20 +29,6 @@
       nav_privacy: 'প্রাইভেসি',
       nav_contact: 'যোগাযোগ',
       nav_portfolio: '👤 পোর্টফোলিও',
-      hero_chip: 'ঢাকার প্রতিদিনের খুচরা ও পাইকারি বাজারদর',
-      hero_title: 'বাজারে যাওয়ার আগেই আজকের দর জেনে নিন',
-      hero_desc: 'কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা থেকে সরাসরি আপডেট — চাল, ডাল, তেল, সবজি, মাছ, মাংস ও ডিমের খুচরা ও পাইকারি দর এক জায়গায়।',
-      cta_sub: 'সরকারি তালিকা থেকে',
-      cta_main: 'আজকের দর দেখুন',
-      cta_privacy: 'প্রাইভেসি নীতি',
-      preview_title: 'আজকের খুচরা বাজারদর প্রিভিউ',
-      preview_loading: 'লোড হচ্ছে…',
-      kpi_potato: 'আলু (প্রতি কেজি)',
-      kpi_onion: 'পেঁয়াজ দেশী (প্রতি কেজি)',
-      kpi_oil: 'সয়াবিন তেল খোলা (প্রতি লিটার)',
-      kpi_egg: 'ডিম ফার্ম (প্রতিটি)',
-      pill_rice: '🍚 চাল স্বর্ণা (মোটা)',
-      pill_dal: '🫘 মসুর ডাল (মোটা)',
       prices_heading: 'আজকের বাজারদর — পুরো তালিকা ও তুলনা',
       egg_title: 'ডিমের পাইকারি দর — তেজগাঁও সমিতি',
       egg_red: 'লাল ডিম',
@@ -173,20 +159,6 @@
       nav_privacy: 'Privacy',
       nav_contact: 'Contact',
       nav_portfolio: '👤 Portfolio',
-      hero_chip: 'Daily retail & wholesale prices of Dhaka',
-      hero_title: "Know today's prices before you go to the market",
-      hero_desc: 'Updated daily from the official Department of Agricultural Marketing (DAM) list for Dhaka Metropolitan — rice, lentils, oil, vegetables, fish, meat, and eggs in one place.',
-      cta_sub: 'From official data',
-      cta_main: "View Today's Prices",
-      cta_privacy: 'Privacy Policy',
-      preview_title: "Today's Retail Price Preview",
-      preview_loading: 'Loading…',
-      kpi_potato: 'Potato (per kg)',
-      kpi_onion: 'Local Onion (per kg)',
-      kpi_oil: 'Loose Soybean Oil (per L)',
-      kpi_egg: 'Farm Egg (each)',
-      pill_rice: '🍚 Swarna Rice (coarse)',
-      pill_dal: '🫘 Masoor Dal (coarse)',
       prices_heading: "Today's Market Prices — Full List & Comparison",
       egg_title: 'Wholesale Egg Rates — Tejgaon Samity',
       egg_red: 'Brown Egg',
@@ -637,7 +609,6 @@
     document.getElementById('langToggle').textContent = state.lang === 'en' ? 'বাংলা' : 'EN';
     updateModeUI();
     applyTheme(document.body.classList.contains('dark'));
-    renderPreview();
     renderEggRates();
     renderPricesDate();
     render();
@@ -660,28 +631,6 @@
     });
   }
 
-  // ---- Preview card (dynamic from prices.json) ----
-  function renderPreview() {
-    if (!state.data) return;
-    var retailMap = {};
-    (state.data.retail || []).forEach(function (it) { retailMap[itemKey(it.name)] = it; });
-
-    var dateEl = document.getElementById('previewDate');
-    if (dateEl) dateEl.textContent = state.lang === 'en' ? state.data.date : (state.data.dateBn || state.data.date);
-
-    var slots = {
-      potato: retailMap.potato,
-      onion: retailMap.onion_local,
-      oil: retailMap.oil_soy_loose,
-      egg: retailMap.egg,
-      rice: retailMap.rice_swarna,
-      dal: retailMap.dal_masoor,
-    };
-    Object.keys(slots).forEach(function (slot) {
-      var el = document.querySelector('[data-preview="' + slot + '"]');
-      if (el && slots[slot]) el.textContent = fmtPriceRange(slots[slot].min, slots[slot].max);
-    });
-  }
 
   // ---- Egg Rates banner ----
   function renderEggRates() {
@@ -1333,8 +1282,7 @@
     fetchJsonWithFallback('./prices.json')
       .then(function (d) {
         state.data = d;
-        renderPreview();
-        renderPricesDate();
+            renderPricesDate();
         render();
         renderDrawer();
         loadHistory();
