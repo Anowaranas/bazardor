@@ -65,19 +65,12 @@
                placeholder="পণ্যের নাম লিখুন — আলু, পেঁয়াজ, ডিম…" aria-label="পণ্যের দর খুঁজুন" data-i18n-placeholder="header_search_ph" />
         <button type="button" class="header-search-clear" id="headerSearchClearBtn" aria-label="খোঁজ মুছুন" hidden>✕</button>
       </form>
-      <nav class="capsule-nav" aria-label="প্রধান মেনু">
-        <a class="nav-pill active" href="#prices" data-i18n="nav_home">হোম</a>
-        <a class="nav-pill" href="#prices" data-i18n="nav_prices">আজকের দর</a>
-        <a class="nav-pill" href="#features" data-i18n="nav_features">সুবিধাসমূহ</a>
-        <a class="nav-pill" href="#privacy" data-i18n="nav_privacy">প্রাইভেসি</a>
-        <a class="nav-pill" href="#contact" data-i18n="nav_contact">যোগাযোগ</a>
-      </nav>
-    </div>
-    <div class="notice-bar" role="note">
-      <div class="wrap notice-inner">
-        <span class="notice-tag" data-i18n="notice_tag">নোটিশ</span>
-        <span data-i18n="notice_text">এই ওয়েবসাইটের দর কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা থেকে হালনাগাদ হয়।</span>
-        <span class="notice-date" id="noticeDate"></span>
+      <div class="notice-bar" role="note">
+        <div class="notice-inner">
+          <span class="notice-tag" data-i18n="notice_tag">নোটিশ</span>
+          <span data-i18n="notice_text">এই ওয়েবসাইটের দর কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা থেকে হালনাগাদ হয়।</span>
+          <span class="notice-date" id="noticeDate"></span>
+        </div>
       </div>
     </div>
   </header>
@@ -85,7 +78,7 @@
   <main class="wrap">
 
     <section id="prices">
-      <h1 class="sec-title"><span class="bar" aria-hidden="true"></span><span data-i18n="prices_heading">আজকের বাজারদর — পুরো তালিকা ও তুলনা</span></h1>
+      <h1 class="visually-hidden"><span class="bar" aria-hidden="true"></span><span data-i18n="prices_heading">আজকের বাজারদর — পুরো তালিকা ও তুলনা</span></h1>
 
       <!-- Tejgaon Samity Egg Rates Card -->
       <div class="egg-banner reveal" id="eggBanner" hidden>
