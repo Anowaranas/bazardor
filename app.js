@@ -138,6 +138,10 @@
       footer_copy: '© ২০২৬ বাজার দর (Bazar Dor)',
       footer_privacy: 'প্রাইভেসি নীতি',
       footer_src: 'দর: কৃষি বিপণন অধিদপ্তর (DAM)',
+      notice_tag: 'নোটিশ',
+      notice_text: 'এই ওয়েবসাইটের দর কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা থেকে হালনাগাদ হয়।',
+      footer_src_full: 'তথ্যসূত্র: কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা। ডিমের পাইকারি দর: তেজগাঁও সমিতি।',
+      footer_disclaimer: 'বাজার দর একটি ব্যক্তিগত উদ্যোগের ওয়েবসাইট — এটি কোনো সরকারি ওয়েবসাইট নয়।',
       footer_maker: 'নির্মাতা: আনোয়ার হোসেন — পোর্টফোলিও দেখুন',
       drawer_title: '📝 বাজারের ফর্দ',
       drawer_est: 'আনুমানিক মোট খরচ',
@@ -278,6 +282,10 @@
       footer_copy: '© 2026 Bazar Dor',
       footer_privacy: 'Privacy Policy',
       footer_src: 'Data: Dept. of Agricultural Marketing (DAM)',
+      notice_tag: 'Notice',
+      notice_text: 'Prices on this website are updated from the daily market price list of Dhaka city published by the Department of Agricultural Marketing (DAM).',
+      footer_src_full: 'Source: Daily market price list of Dhaka city published by the Department of Agricultural Marketing (DAM). Wholesale egg rates: Tejgaon Samity.',
+      footer_disclaimer: 'Bazar Dor is a privately run website — it is not a government website.',
       footer_maker: 'Built by Anuwar Hossen — View Portfolio',
       drawer_title: '📝 Shopping List',
       drawer_est: 'Estimated Total',
@@ -721,6 +729,8 @@
       }
       fresh.textContent = label + upd;
     }
+    var nd = document.getElementById('noticeDate');
+    if (nd) nd.textContent = state.lang === 'en' ? ('List date: ' + state.data.date) : ('তালিকার তারিখ: ' + (state.data.dateBn || state.data.date));
     var note = document.getElementById('pricesNote');
     if (note) {
       note.textContent = state.lang === 'en'
