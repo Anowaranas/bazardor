@@ -30,11 +30,6 @@
       nav_contact: 'যোগাযোগ',
       nav_portfolio: '👤 পোর্টফোলিও',
       prices_heading: 'আজকের বাজারদর — পুরো তালিকা ও তুলনা',
-      egg_title: 'ডিমের পাইকারি দর — তেজগাঁও সমিতি',
-      egg_red: 'লাল ডিম',
-      egg_white: 'সাদা ডিম',
-      egg_per_sho: 'প্রতি ১০০টি (শ)',
-      egg_per_piece: 'প্রতিটি',
       prices_loading: 'বাজারদর লোড হচ্ছে…',
       prices_fetching: '⏳ আজকের দর আনা হচ্ছে…',
       prices_src: 'উৎস: কৃষি বিপণন অধিদপ্তর (DAM) • ঢাকা মহানগরী',
@@ -126,8 +121,8 @@
       footer_privacy: 'প্রাইভেসি নীতি',
       footer_src: 'দর: কৃষি বিপণন অধিদপ্তর (DAM)',
       notice_tag: 'নোটিশ',
-      notice_text: 'এই ওয়েবসাইটের দর কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা থেকে হালনাগাদ হয়।',
-      footer_src_full: 'তথ্যসূত্র: কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা। ডিমের পাইকারি দর: তেজগাঁও সমিতি।',
+      notice_text: 'দর: কৃষি বিপণন অধিদপ্তর (DAM)-এর ঢাকা মহানগরীর দৈনিক তালিকা।',
+      footer_src_full: 'তথ্যসূত্র: কৃষি বিপণন অধিদপ্তর (DAM) প্রকাশিত ঢাকা মহানগরীর দৈনিক বাজারদর তালিকা।',
       footer_disclaimer: 'বাজার দর একটি ব্যক্তিগত উদ্যোগের ওয়েবসাইট — এটি কোনো সরকারি ওয়েবসাইট নয়।',
       footer_maker: 'নির্মাতা: আনোয়ার হোসেন — পোর্টফোলিও দেখুন',
       drawer_title: '📝 বাজারের ফর্দ',
@@ -161,11 +156,6 @@
       nav_contact: 'Contact',
       nav_portfolio: '👤 Portfolio',
       prices_heading: "Today's Market Prices — Full List & Comparison",
-      egg_title: 'Wholesale Egg Rates — Tejgaon Samity',
-      egg_red: 'Brown Egg',
-      egg_white: 'White Egg',
-      egg_per_sho: 'per 100 pcs',
-      egg_per_piece: 'each',
       prices_loading: 'Loading market prices…',
       prices_fetching: '⏳ Fetching latest prices…',
       prices_src: 'Source: Dept. of Agricultural Marketing (DAM) • Dhaka Metro',
@@ -257,8 +247,8 @@
       footer_privacy: 'Privacy Policy',
       footer_src: 'Data: Dept. of Agricultural Marketing (DAM)',
       notice_tag: 'Notice',
-      notice_text: 'Prices on this website are updated from the daily market price list of Dhaka city published by the Department of Agricultural Marketing (DAM).',
-      footer_src_full: 'Source: Daily market price list of Dhaka city published by the Department of Agricultural Marketing (DAM). Wholesale egg rates: Tejgaon Samity.',
+      notice_text: 'Source: DAM daily Dhaka market price list.',
+      footer_src_full: 'Source: Daily market price list of Dhaka city published by the Department of Agricultural Marketing (DAM).',
       footer_disclaimer: 'Bazar Dor is a privately run website — it is not a government website.',
       footer_maker: 'Built by Anuwar Hossen — View Portfolio',
       drawer_title: '📝 Shopping List',
@@ -611,7 +601,6 @@
     document.getElementById('langToggle').textContent = state.lang === 'en' ? 'বাংলা' : 'EN';
     updateModeUI();
     applyTheme(document.body.classList.contains('dark'));
-    renderEggRates();
     renderPricesDate();
     render();
     renderDrawer();
@@ -634,34 +623,6 @@
   }
 
 
-  // ---- Egg Rates banner ----
-  function renderEggRates() {
-    var banner = document.getElementById('eggBanner');
-    if (!banner || !state.eggData) return;
-    var e = state.eggData;
-    banner.hidden = false;
-    document.getElementById('eggMeta').textContent = state.lang === 'en'
-      ? 'Wholesale reference rates (Tejgaon Samity)'
-      : (e.source || 'তেজগাঁও সমিতি (পাইকারি দর)');
-    document.getElementById('eggDateBadge').textContent = state.lang === 'en'
-      ? (e.date || '')
-      : (e.dateBn || e.date || '');
-
-    var grid = document.getElementById('eggGrid');
-    var cards = [
-      { label: t('egg_red'), data: e.lal, icon: '🟤' },
-      { label: t('egg_white'), data: e.sada, icon: '⚪' },
-    ];
-    grid.innerHTML = cards.map(function (c) {
-      if (!c.data) return '';
-      return '<div class="egg-stat">' +
-        '<div><div class="egg-stat-label">' + c.icon + ' ' + escapeHtml(c.label) + '</div>' +
-        '<div class="egg-stat-sub">' + escapeHtml(t('egg_per_sho')) + '</div></div>' +
-        '<div class="egg-stat-price"><strong>৳ ' + fmtNum(c.data.perSho) + '</strong>' +
-        '<small>৳ ' + fmtNum(c.data.perPiece) + ' / ' + escapeHtml(t('egg_per_piece')) + '</small></div>' +
-        '</div>';
-    }).join('');
-  }
 
   function renderPricesDate() {
     var el = document.getElementById('pricesDate');
@@ -1304,10 +1265,6 @@
   }
 
   function initData() {
-    fetchJsonWithFallback('./egg-rates.json')
-      .then(function (e) { state.eggData = e; renderEggRates(); })
-      .catch(function () {});
-
     fetchJsonWithFallback('./prices.json')
       .then(function (d) {
         state.data = d;

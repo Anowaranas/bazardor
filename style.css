@@ -214,40 +214,6 @@ section { scroll-margin-top: 136px; }
 .sec-center { text-align: center; font-size: 23px; font-weight: 800; color: var(--heading); margin-bottom: 6px; }
 .sec-sub-center { text-align: center; color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
 
-/* Egg Rates Banner */
-.egg-banner {
-  background: var(--card); border: 1px solid var(--gold-border); border-radius: 20px;
-  padding: 16px 20px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
-  position: relative; overflow: hidden;
-}
-.egg-banner::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
-  background: var(--grad-gold);
-}
-.egg-banner[hidden] { display: none; }
-.egg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.egg-title-wrap { display: flex; align-items: center; gap: 10px; }
-.egg-icon {
-  width: 40px; height: 40px; border-radius: 12px; font-size: 22px;
-  background: var(--b2-bg); border: 1px solid var(--b2-bd);
-  display: flex; align-items: center; justify-content: center;
-}
-.egg-title-wrap h3 { font-size: 16.5px; font-weight: 800; color: var(--heading); line-height: 1.25; }
-.egg-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-.egg-badge {
-  background: var(--b2-bg); color: var(--b2-tt); border: 1px solid var(--b2-bd);
-  border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700;
-}
-.egg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.egg-stat {
-  background: var(--inset); border: 1px solid var(--border); border-radius: 14px;
-  padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-}
-.egg-stat-label { font-size: 14.5px; font-weight: 700; color: var(--heading); }
-.egg-stat-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
-.egg-stat-price { text-align: right; font-variant-numeric: tabular-nums; }
-.egg-stat-price strong { display: block; font-size: 18px; color: var(--heading); }
-.egg-stat-price small { font-size: 12px; color: var(--brand); font-weight: 700; }
 
 /* Prices Card */
 .prices-card {
@@ -562,7 +528,6 @@ body.dark .maker a { color: #D9B45B; }
   .prices-card { padding: 16px; border-radius: 20px; }
   .controls-row { grid-template-columns: 1fr; }
   .sort-select { width: 100%; }
-  .egg-grid { grid-template-columns: 1fr; }
   .item-row { grid-template-columns: auto 1fr auto; gap: 8px; padding: 11px; }
   .spark-wrap { display: none; }
   .detail-compare { grid-template-columns: 1fr; }
@@ -629,10 +594,10 @@ body.dark .maker a { color: #D9B45B; }
 .nav-pill.active, .nav-pill:hover { background: #fff; color: var(--gov-green-deep); box-shadow: none; }
 .notice-bar { background: #FFF8E6; border-bottom: 1px solid #E8D9A8; color: #5A4A12; }
 body.dark .notice-bar { background: #2A2410; border-bottom-color: #57491C; color: #F0DFA8; }
-.notice-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; font-size: 13.5px; font-weight: 600; }
+.notice-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 3px 0; font-size: 12px; line-height: 1.35; font-weight: 600; }
 .notice-tag {
-  background: var(--gov-red); color: #fff; font-weight: 800; font-size: 12px;
-  padding: 2px 10px; border-radius: 4px; letter-spacing: .4px;
+  background: var(--gov-red); color: #fff; font-weight: 800; font-size: 11px;
+  padding: 0 7px; border-radius: 4px; letter-spacing: .4px;
 }
 .notice-date { font-weight: 800; }
 .sec-title { border-bottom: 2px solid var(--gov-green); padding-bottom: 8px; }
@@ -681,8 +646,8 @@ section { scroll-margin-top: 292px; }
 
 /* Notice bar integrated into header */
 .topbar .notice-bar { border-bottom: none; }
-.topbar .notice-inner { padding: 8px 18px; }
-@media (max-width: 640px) { .topbar .notice-inner { padding: 8px 14px; } }
+.topbar .notice-inner { padding: 3px 10px; }
+@media (max-width: 640px) { .topbar .notice-inner { padding: 3px 8px; } }
 
 
 /* 2026-12-22 fix: no nav box, full-width header search, notice inside header, hidden h1 */
@@ -691,6 +656,10 @@ section { scroll-margin-top: 292px; }
 .header-search-input { flex:1 1 auto; min-width:0; width:100%; }
 .topbar .notice-bar { background:#FFF8E6; border:1px solid #E8D9A8; border-radius:8px; }
 body.dark .topbar .notice-bar { background:#2A2410; border-color:#57491C; }
-.topbar .notice-inner { padding:8px 12px; }
+.topbar .notice-inner { padding:3px 10px; }
 main { padding-top:16px; }
 section { scroll-margin-top:250px; }
+
+/* 2026-12-22: notice board ~50% slimmer */
+.topbar-inner { gap: 7px; }
+.notice-tag { line-height: 1.5; }
