@@ -1,15 +1,15 @@
 {
   "app": "egg-rates",
-  "date": "2026-12-30",
-  "dateBn": "৩০ ডিসেম্বর ২০২৬",
+  "date": "2026-12-31",
+  "dateBn": "৩১ ডিসেম্বর ২০২৬",
   "source": "তেজগাঁও সমিতি (পাইকারি দর)",
   "lal": {
-    "perSho": 960,
-    "perPiece": 9.6
+    "perSho": 950,
+    "perPiece": 9.5
   },
   "sada": {
-    "perSho": 920,
-    "perPiece": 9.2
+    "perSho": 910,
+    "perPiece": 9.1
   },
-  "updatedAt": "2026-12-30T08:30:00+06:00"
+  "updatedAt": "2026-12-31T08:30:00+06:00"
 }
