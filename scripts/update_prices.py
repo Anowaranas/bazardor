@@ -300,23 +300,35 @@ def write_history(data, history_dir=HISTORY_DIR):
     return snap_path
 
 
-def fetch_html(url=URL, attempts=3, timeout=35, sleep_fn=None):
+def fetch_html(url=URL, attempts=6, timeout=20, sleep_fn=None):
+    """Fetch DAM page with resilient retries.
+
+    DAM intermittently times out from GitHub runners (e.g. 2027-01-01
+    14:23 Dhaka run failed after ~2 min while the site answered in ~3s
+    minutes later), so retry more times with shorter per-try timeouts,
+    capped backoff, and alternate DAM hosts before giving up.
+    """
     import time
 
     if sleep_fn is None:
         sleep_fn = time.sleep
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 bazardor-auto-update"})
+    urls = [url]
+    for alt in ("https://www.dam.gov.bd", "http://dam.gov.bd"):
+        if alt not in urls:
+            urls.append(alt)
     last_err = None
     ssl_ctx = None
     for attempt in range(1, attempts + 1):
+        try_url = urls[(attempt - 1) % len(urls)]
+        req = urllib.request.Request(
+            try_url, headers={"User-Agent": "Mozilla/5.0 bazardor-auto-update"}
+        )
         try:
-            if ssl_ctx is not None:
-                return urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx).read().decode("utf-8", "replace")
-            return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+            return urllib.request.urlopen(
+                req, timeout=timeout, context=ssl_ctx
+            ).read().decode("utf-8", "replace")
         except Exception as exc:
             last_err = exc
-            # If the failure is an SSL certificate error, switch context immediately
-            # (prefer bundled CA if present, else unverified fallback for public DAM data).
             if ssl_ctx is None and (
                 isinstance(exc, ssl.SSLError)
                 or isinstance(getattr(exc, "reason", None), ssl.SSLError)
@@ -335,13 +347,9 @@ def fetch_html(url=URL, attempts=3, timeout=35, sleep_fn=None):
                     ctx.check_hostname = False
                     ctx.verify_mode = ssl.CERT_NONE
                     ssl_ctx = ctx
-                try:
-                    return urllib.request.urlopen(req, timeout=timeout, context=ssl_ctx).read().decode("utf-8", "replace")
-                except Exception as exc2:
-                    last_err = exc2
             if attempt < attempts:
-                delay = 2 ** attempt
-                print(f"  WARN fetch attempt {attempt}/{attempts} failed ({last_err}); retrying in {delay}s", file=sys.stderr)
+                delay = min(2 ** attempt, 30)
+                print(f"  WARN fetch attempt {attempt}/{attempts} ({try_url}) failed ({last_err}); retrying in {delay}s", file=sys.stderr)
                 sleep_fn(delay)
     raise last_err
 
